@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scoring text: BLEU, chrF and agreement | Faishal’s prep</title>
+<script>try{var t=localStorage.getItem('prep-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,501,700,701&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css?v=d80a6cc4"></head>
+<body data-up="../" data-here="ml/scoring-generated-text.html" data-tree="core" data-store="lh-check:roadmap">
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+<header class="rail">
+  <a class="brand" href="../app.html"><span class="logo">F</span><span><b>Faishal’s prep</b><small>systems, ML and coding</small></span></a>
+  <button class="searchbtn" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm9.5 16-4.9-4.9"/></svg><span>Search</span><kbd>&#8984;K</kbd></button>
+  <nav class="nav" aria-label="Main"><a href="../app.html"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10.5V19h11v-8.5"/></svg>Overview</a><a href="../roadmap.html" class="active" aria-current="page"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2ZM9 4v14M15 6v14"/></svg>Roadmap</a><a href="../course.html"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 8.5l8 4.5 8-4.5L12 4ZM4 13l8 4.5 8-4.5"/></svg>System design course</a><a href="../dsa.html"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 3.5a.5.5 0 1 0 0 1"/></svg>Coding practice</a><a href="../cards.html"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v12H8zM4 16V4h12"/></svg>Flashcards</a><p class="navlab">More</p><a href="../offline.html" class="sub">On your computer</a><a href="../leetcode.html" class="sub">LeetCode refresher</a></nav>
+  <p class="navlab">Contents</p>
+  <nav id="tree" aria-label="Contents"></nav>
+  <div class="foot"><button class="theme-toggle" type="button"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.7L19.5 10l-5.7 1.8L12 17.5l-1.8-5.7L4.5 10l5.7-1.3L12 3ZM18.5 15.5l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4Z"/></svg> Theme</button></div>
+</header>
+<div style="flex:1;min-width:0">
+<div class="mtop"><a class="brand" href="../app.html"><span class="logo">F</span><span><b>Faishal’s prep</b><small>systems, ML and coding</small></span></a><button class="searchbtn" type="button" aria-label="Search"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm9.5 16-4.9-4.9"/></svg><span>Search</span></button></div>
+<main id="content">
+<div class="with-toc"><div class="doc"><nav class="crumbs" aria-label="Breadcrumb"><a href="../roadmap.html">Roadmap</a> <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></svg> <a href="../roadmap.html#ml">AI, ML &amp; Data</a> <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></svg> <a href="../roadmap.html#ml-measuring-models">Measuring models</a></nav>
+<div class="lesson-hero"><div class="hx">
+<p class="eyebrow">Measuring models, lesson 5 of 5</p>
+<h1>Scoring text: BLEU, chrF and agreement</h1>
+<p>How BLEU and chrF compare a generated text with a reference, when they mislead, and how Cohen&#x27;s kappa tells you whether human labels can be trusted.</p>
+<p class="meta">6 min read, 3 diagrams</p>
+</div><svg class="iso " viewBox="-63 -22 127 94" aria-hidden="true"><polygon class="acc-t" points="0.0,-14.4 16.6,-4.8 0.0,4.8 -16.6,-4.8"/><polygon class="acc-l" points="-16.6,-4.8 0.0,4.8 0.0,19.2 -16.6,9.6"/><polygon class="acc-r" points="0.0,4.8 16.6,-4.8 16.6,9.6 0.0,19.2"/><polygon class="amb-t" points="-19.4,-3.2 -2.8,6.4 -19.4,16.0 -36.0,6.4"/><polygon class="amb-l" points="-36.0,6.4 -19.4,16.0 -19.4,30.4 -36.0,20.8"/><polygon class="amb-r" points="-19.4,16.0 -2.8,6.4 -2.8,20.8 -19.4,30.4"/><polygon class="iso-t" points="-38.8,17.6 -22.2,27.2 -38.8,36.8 -55.4,27.2"/><polygon class="iso-l" points="-55.4,27.2 -38.8,36.8 -38.8,41.6 -55.4,32.0"/><polygon class="iso-r" points="-38.8,36.8 -22.2,27.2 -22.2,32.0 -38.8,41.6"/><polygon class="iso-t" points="19.4,6.4 36.0,16.0 19.4,25.6 2.8,16.0"/><polygon class="iso-l" points="2.8,16.0 19.4,25.6 19.4,30.4 2.8,20.8"/><polygon class="iso-r" points="19.4,25.6 36.0,16.0 36.0,20.8 19.4,30.4"/><polygon class="acc-t" points="0.0,8.0 16.6,17.6 0.0,27.2 -16.6,17.6"/><polygon class="acc-l" points="-16.6,17.6 0.0,27.2 0.0,41.6 -16.6,32.0"/><polygon class="acc-r" points="0.0,27.2 16.6,17.6 16.6,32.0 0.0,41.6"/><polygon class="iso-t" points="-19.4,28.8 -2.8,38.4 -19.4,48.0 -36.0,38.4"/><polygon class="iso-l" points="-36.0,38.4 -19.4,48.0 -19.4,52.8 -36.0,43.2"/><polygon class="iso-r" points="-19.4,48.0 -2.8,38.4 -2.8,43.2 -19.4,52.8"/><polygon class="iso-t" points="38.8,17.6 55.4,27.2 38.8,36.8 22.2,27.2"/><polygon class="iso-l" points="22.2,27.2 38.8,36.8 38.8,41.6 22.2,32.0"/><polygon class="iso-r" points="38.8,36.8 55.4,27.2 55.4,32.0 38.8,41.6"/><polygon class="iso-t" points="19.4,28.8 36.0,38.4 19.4,48.0 2.8,38.4"/><polygon class="iso-l" points="2.8,38.4 19.4,48.0 19.4,52.8 2.8,43.2"/><polygon class="iso-r" points="19.4,48.0 36.0,38.4 36.0,43.2 19.4,52.8"/><polygon class="acc-t" points="0.0,30.4 16.6,40.0 0.0,49.6 -16.6,40.0"/><polygon class="acc-l" points="-16.6,40.0 0.0,49.6 0.0,64.0 -16.6,54.4"/><polygon class="acc-r" points="0.0,49.6 16.6,40.0 16.6,54.4 0.0,64.0"/></svg></div>
+<article class="lesson">
+<p>A classifier is right or wrong. A translation can be right in a hundred ways. To score generated text, you compare it with a <strong>reference</strong> written by a person, ask people to judge it, or ask a model. Each option has a known weakness, and naming it is what interviewers listen for.</p>
+<h2 id="bleu-count-shared-word-groups">BLEU: Count Shared Word Groups</h2>
+<p><strong>BLEU</strong> checks how many short word sequences, called n-grams, of the output also appear in the reference. It looks at groups of 1 to 4 words and combines the four precisions with a geometric mean. Two details matter:</p>
+<ul>
+<li><strong>Clipping.</strong> A word counts only as often as the reference has it. Otherwise &quot;the the the the the the&quot; would score 6 out of 6 for a reference with two &quot;the&quot;. Clipped, it gets 2 out of 6.</li>
+<li><strong>Brevity penalty.</strong> An output shorter than the reference is punished, because leaving things out would otherwise raise precision.</li>
+</ul>
+<h2 id="example-bleu-by-hand">Example: BLEU by Hand</h2>
+<pre><code class="language-text">reference:  the cat sat on the mat
+output:     the cat is on the mat
+
+1 word:   the, cat, on, the, mat match; &quot;is&quot; does not     5 / 6
+2 words:  &quot;the cat&quot;, &quot;on the&quot;, &quot;the mat&quot;                  3 / 5
+3 words:  &quot;on the mat&quot;                                    1 / 4
+4 words:  none                                            0 / 3
+
+BLEU with groups up to 2 words:  √(5/6 × 3/5) = 0.71
+BLEU with groups up to 4 words:  0, because one factor is 0
+</code></pre>
+<p>One wrong word, and the standard score is zero. That is why BLEU is meant for a <strong>whole test set</strong>, where the counts are added up first, and not for single sentences.</p>
+<figure class="viz stepper" data-steps="[&quot;The text a person wrote.&quot;, &quot;Five of the six words are in the reference. \&quot;is\&quot; is not.&quot;, &quot;\&quot;the cat\&quot;, \&quot;on the\&quot; and \&quot;the mat\&quot; match. The two pairs with \&quot;is\&quot; do not.&quot;, &quot;Only \&quot;on the mat\&quot; matches.&quot;, &quot;Every group of four contains \&quot;is\&quot; or stops short. Nothing matches, so standard BLEU is 0 for this sentence.&quot;]"><figcaption>Matching word groups, one length at a time</figcaption><div class="bar"><p aria-live="polite">The text a person wrote.</p><div class="ctl"><button type="button" class="every">Show all</button><button type="button" class="back" aria-label="Previous step"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>1/5</span><button type="button" class="fwd" aria-label="Next step"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="scroll" style="margin:0"><svg viewBox="0 0 386 238" width="100%" style="min-width:309px;max-width:482px;display:block;margin:0 auto" role="img" aria-label="Matching word groups, one length at a time"><g data-step="0"><text x="96" y="26" text-anchor="end">Reference</text><g class=""><rect class="cell" x="109" y="4" width="40" height="34" rx="7"/><text class="cval" x="129.0" y="26" text-anchor="middle">the</text></g><g class=""><rect class="cell" x="153" y="4" width="40" height="34" rx="7"/><text class="cval" x="173.0" y="26" text-anchor="middle">cat</text></g><g class=""><rect class="cell" x="197" y="4" width="40" height="34" rx="7"/><text class="cval" x="217.0" y="26" text-anchor="middle">sat</text></g><g class=""><rect class="cell" x="241" y="4" width="40" height="34" rx="7"/><text class="cval" x="261.0" y="26" text-anchor="middle">on</text></g><g class=""><rect class="cell" x="285" y="4" width="40" height="34" rx="7"/><text class="cval" x="305.0" y="26" text-anchor="middle">the</text></g><g class=""><rect class="cell" x="329" y="4" width="40" height="34" rx="7"/><text class="cval" x="349.0" y="26" text-anchor="middle">mat</text></g></g><g data-step="1"><text x="96" y="72" text-anchor="end">1 word</text><g class=""><rect class="cell ok" x="109" y="50" width="40" height="34" rx="7"/><text class="cval" x="129.0" y="72" text-anchor="middle">the</text></g><g class=""><rect class="cell ok" x="153" y="50" width="40" height="34" rx="7"/><text class="cval" x="173.0" y="72" text-anchor="middle">cat</text></g><g class="dim"><rect class="cell dim" x="197" y="50" width="40" height="34" rx="7"/><text class="cval" x="217.0" y="72" text-anchor="middle" opacity=".45">is</text></g><g class=""><rect class="cell ok" x="241" y="50" width="40" height="34" rx="7"/><text class="cval" x="261.0" y="72" text-anchor="middle">on</text></g><g class=""><rect class="cell ok" x="285" y="50" width="40" height="34" rx="7"/><text class="cval" x="305.0" y="72" text-anchor="middle">the</text></g><g class=""><rect class="cell ok" x="329" y="50" width="40" height="34" rx="7"/><text class="cval" x="349.0" y="72" text-anchor="middle">mat</text></g></g><g data-step="2"><text x="96" y="118" text-anchor="end">2 words</text><g class=""><rect class="cell ok" x="109" y="96" width="40" height="34" rx="7"/><text class="cval" x="129.0" y="118" text-anchor="middle">the</text></g><g class=""><rect class="cell ok" x="153" y="96" width="40" height="34" rx="7"/><text class="cval" x="173.0" y="118" text-anchor="middle">cat</text></g><g class="dim"><rect class="cell dim" x="197" y="96" width="40" height="34" rx="7"/><text class="cval" x="217.0" y="118" text-anchor="middle" opacity=".45">is</text></g><g class=""><rect class="cell ok" x="241" y="96" width="40" height="34" rx="7"/><text class="cval" x="261.0" y="118" text-anchor="middle">on</text></g><g class=""><rect class="cell ok" x="285" y="96" width="40" height="34" rx="7"/><text class="cval" x="305.0" y="118" text-anchor="middle">the</text></g><g class=""><rect class="cell ok" x="329" y="96" width="40" height="34" rx="7"/><text class="cval" x="349.0" y="118" text-anchor="middle">mat</text></g></g><g data-step="3"><text x="96" y="164" text-anchor="end">3 words</text><g class="dim"><rect class="cell dim" x="109" y="142" width="40" height="34" rx="7"/><text class="cval" x="129.0" y="164" text-anchor="middle" opacity=".45">the</text></g><g class="dim"><rect class="cell dim" x="153" y="142" width="40" height="34" rx="7"/><text class="cval" x="173.0" y="164" text-anchor="middle" opacity=".45">cat</text></g><g class="dim"><rect class="cell dim" x="197" y="142" width="40" height="34" rx="7"/><text class="cval" x="217.0" y="164" text-anchor="middle" opacity=".45">is</text></g><g class=""><rect class="cell ok" x="241" y="142" width="40" height="34" rx="7"/><text class="cval" x="261.0" y="164" text-anchor="middle">on</text></g><g class=""><rect class="cell ok" x="285" y="142" width="40" height="34" rx="7"/><text class="cval" x="305.0" y="164" text-anchor="middle">the</text></g><g class=""><rect class="cell ok" x="329" y="142" width="40" height="34" rx="7"/><text class="cval" x="349.0" y="164" text-anchor="middle">mat</text></g></g><g data-step="4"><text x="96" y="210" text-anchor="end">4 words</text><g class="dim"><rect class="cell dim" x="109" y="188" width="40" height="34" rx="7"/><text class="cval" x="129.0" y="210" text-anchor="middle" opacity=".45">the</text></g><g class="dim"><rect class="cell dim" x="153" y="188" width="40" height="34" rx="7"/><text class="cval" x="173.0" y="210" text-anchor="middle" opacity=".45">cat</text></g><g class="dim"><rect class="cell dim" x="197" y="188" width="40" height="34" rx="7"/><text class="cval" x="217.0" y="210" text-anchor="middle" opacity=".45">is</text></g><g class="dim"><rect class="cell dim" x="241" y="188" width="40" height="34" rx="7"/><text class="cval" x="261.0" y="210" text-anchor="middle" opacity=".45">on</text></g><g class="dim"><rect class="cell dim" x="285" y="188" width="40" height="34" rx="7"/><text class="cval" x="305.0" y="210" text-anchor="middle" opacity=".45">the</text></g><g class="dim"><rect class="cell dim" x="329" y="188" width="40" height="34" rx="7"/><text class="cval" x="349.0" y="210" text-anchor="middle" opacity=".45">mat</text></g></g></svg></div><div class="reads" data-reads="[[&quot;&quot;], [&quot;5 / 6&quot;], [&quot;3 / 5&quot;], [&quot;1 / 4&quot;], [&quot;0 / 3&quot;]]"><div><span>Precision</span><b>0 / 3</b></div></div><noscript><ol><li>The text a person wrote.</li><li>Five of the six words are in the reference. &quot;is&quot; is not.</li><li>&quot;the cat&quot;, &quot;on the&quot; and &quot;the mat&quot; match. The two pairs with &quot;is&quot; do not.</li><li>Only &quot;on the mat&quot; matches.</li><li>Every group of four contains &quot;is&quot; or stops short. Nothing matches, so standard BLEU is 0 for this sentence.</li></ol></noscript></figure>
+
+
+<h2 id="chrf-compare-characters-instead">chrF: Compare Characters Instead</h2>
+<p>Words are a harsh unit for languages that build long words. In Indonesian, &quot;membaca&quot; (to read) and &quot;membacakan&quot; (to read aloud to someone) share a root, but as words they simply do not match.</p>
+<p><strong>chrF</strong> compares groups of 1 to 6 <strong>characters</strong> and combines precision and recall, with more weight on recall.</p>
+<pre><code class="language-text">reference: membacakan
+output: membaca    word match 0      chrF 0.63
+output: menulis    word match 0      chrF 0.07      (to write)
+</code></pre>
+<p>Word matching sees two equal failures. chrF sees that one is nearly right. For languages with rich word forms, or without spaces between words, such as Thai, it is usually the better simple metric.</p>
+<figure class="viz scen" data-labels="[&quot;Word match&quot;, &quot;chrF&quot;]" data-start="1"><figcaption>Two outputs against &quot;membacakan&quot;</figcaption><div class="scentabs" role="group" aria-label="Scenario"><button type="button" aria-pressed="false">Word match</button><button type="button" aria-pressed="true">chrF</button></div><div class="scen-pane" data-tab="0"><p class="psay">Neither word equals the reference, so both get zero.</p><div class="viz pane"><p class="pt">Word match</p><div class="scroll" style="margin:0"><svg viewBox="0 0 636 108" width="100%" style="min-width:509px;max-width:795px;display:block;margin:0 auto" role="img" aria-label="Word match"><text x="160" y="21" text-anchor="end">membaca</text><rect class="track" x="170" y="8" width="360" height="14" rx="4"/><rect class="bar" x="170" y="8" width="3" height="14" rx="4"><title>membaca: 0</title></rect><text class="val" x="540" y="21">0</text><text x="160" y="55" text-anchor="end">menulis</text><rect class="track" x="170" y="42" width="360" height="14" rx="4"/><rect class="bar mute" x="170" y="42" width="3" height="14" rx="4"><title>menulis: 0</title></rect><text class="val" x="540" y="55">0</text><text x="160" y="89" text-anchor="end">membacakan</text><rect class="track" x="170" y="76" width="360" height="14" rx="4"/><rect class="bar ok" x="170" y="76" width="360" height="14" rx="4"><title>membacakan: 1</title></rect><text class="val" x="540" y="89">1</text></svg></div></div></div><div class="scen-pane" data-tab="1"><p class="psay">Characters show that membaca shares the root and menulis does not.</p><div class="viz pane"><p class="pt">chrF</p><div class="scroll" style="margin:0"><svg viewBox="0 0 636 108" width="100%" style="min-width:509px;max-width:795px;display:block;margin:0 auto" role="img" aria-label="chrF"><text x="160" y="21" text-anchor="end">membaca</text><rect class="track" x="170" y="8" width="360" height="14" rx="4"/><rect class="bar" x="170" y="8" width="227" height="14" rx="4"><title>membaca: 0.63</title></rect><text class="val" x="540" y="21">0.63</text><text x="160" y="55" text-anchor="end">menulis</text><rect class="track" x="170" y="42" width="360" height="14" rx="4"/><rect class="bar mute" x="170" y="42" width="26" height="14" rx="4"><title>menulis: 0.07</title></rect><text class="val" x="540" y="55">0.07</text><text x="160" y="89" text-anchor="end">membacakan</text><rect class="track" x="170" y="76" width="360" height="14" rx="4"/><rect class="bar ok" x="170" y="76" width="360" height="14" rx="4"><title>membacakan: 1</title></rect><text class="val" x="540" y="89">1</text></svg></div></div></div></figure>
+
+
+<h2 id="what-to-report">What to Report</h2>
+<div class="scroll"><table><thead><tr>
+<th>Metric</th>
+<th>Good for</th>
+<th>Weak at</th>
+</tr>
+</thead><tbody><tr>
+<td>BLEU</td>
+<td>Comparing versions of one system on one test set</td>
+<td>Synonyms, single sentences, rich word forms</td>
+</tr>
+<tr>
+<td>chrF</td>
+<td>Languages with rich word forms, no word splitting needed</td>
+<td>Meaning: a missing &quot;not&quot; barely changes it</td>
+</tr>
+<tr>
+<td>Learned metrics such as COMET</td>
+<td>Meaning, closer to human opinion</td>
+<td>Languages they were not trained on</td>
+</tr>
+<tr>
+<td>Human judgment</td>
+<td>The real question</td>
+<td>Slow, costly, and people disagree</td>
+</tr>
+</tbody></table></div>
+<p>Never compare BLEU scores across languages or across papers with different word splitting. The tool <strong>sacreBLEU</strong> exists so that everyone computes it the same way.</p>
+<h2 id="do-the-humans-agree-cohens-kappa">Do the Humans Agree? Cohen&#39;s Kappa</h2>
+<p>Before you trust labels, let two people label the same examples. Raw agreement is misleading, because some of it is luck. <strong>Cohen&#39;s kappa</strong> removes the luck:</p>
+<pre><code class="language-text">kappa = (observed − chance) / (1 − chance)
+</code></pre>
+<p>Two people mark 100 answers as harmful or not.</p>
+<div class="scroll"><table><thead><tr>
+<th></th>
+<th>Both yes</th>
+<th>Both no</th>
+<th>Only A</th>
+<th>Only B</th>
+<th>Agree</th>
+<th>By chance</th>
+<th>Kappa</th>
+</tr>
+</thead><tbody><tr>
+<td>Balanced labels</td>
+<td>40</td>
+<td>30</td>
+<td>20</td>
+<td>10</td>
+<td>70%</td>
+<td>50%</td>
+<td><strong>0.40</strong></td>
+</tr>
+<tr>
+<td>Harmful is rare</td>
+<td>2</td>
+<td>88</td>
+<td>5</td>
+<td>5</td>
+<td>90%</td>
+<td>87%</td>
+<td><strong>0.23</strong></td>
+</tr>
+</tbody></table></div>
+<p>The second pair agrees more often, but kappa is <strong>lower</strong>. When almost everything is &quot;not harmful&quot;, two people who barely look would also agree about 87% of the time.</p>
+<figure class="viz plot" data-plot="{&quot;x&quot;: &quot;How often each person says yes (%)&quot;, &quot;log&quot;: false, &quot;min&quot;: 0, &quot;max&quot;: 60, &quot;l&quot;: 58, &quot;w&quot;: 430, &quot;t&quot;: 14, &quot;h&quot;: 230, &quot;s&quot;: [{&quot;n&quot;: &quot;Kappa&quot;, &quot;p&quot;: [[6, 0.113], [8, 0.321], [10, 0.444], [12, 0.527], [14, 0.585], [16, 0.628], [18, 0.661], [20, 0.687], [22, 0.709], [24, 0.726], [26, 0.74], [28, 0.752], [30, 0.762], [32, 0.77], [34, 0.777], [36, 0.783], [38, 0.788], [40, 0.792], [42, 0.795], [44, 0.797], [46, 0.799], [48, 0.8], [50, 0.8]], &quot;k&quot;: 1}]}"><figcaption>Two people agree on 90% of items. What is kappa?</figcaption><div class="scroll" style="margin:0"><svg viewBox="0 0 543 290" width="100%" style="min-width:460px;max-width:679px;display:block;margin:0 auto" role="img" aria-label="Two people agree on 90% of items. What is kappa?"><line class="pgrid" x1="58" x2="488" y1="244.0" y2="244.0"/><text class="lab2" x="50" y="248.0" text-anchor="end">0</text><line class="pgrid" x1="58" x2="488" y1="198.0" y2="198.0"/><text class="lab2" x="50" y="202.0" text-anchor="end">0.2</text><line class="pgrid" x1="58" x2="488" y1="152.0" y2="152.0"/><text class="lab2" x="50" y="156.0" text-anchor="end">0.4</text><line class="pgrid" x1="58" x2="488" y1="106.0" y2="106.0"/><text class="lab2" x="50" y="110.0" text-anchor="end">0.6</text><line class="pgrid" x1="58" x2="488" y1="60.0" y2="60.0"/><text class="lab2" x="50" y="64.0" text-anchor="end">0.8</text><line class="pgrid" x1="58" x2="488" y1="14.0" y2="14.0"/><text class="lab2" x="50" y="18.0" text-anchor="end">1</text><text class="lab2" x="58.0" y="261" text-anchor="middle">0</text><text class="lab2" x="129.7" y="261" text-anchor="middle">10</text><text class="lab2" x="201.3" y="261" text-anchor="middle">20</text><text class="lab2" x="273.0" y="261" text-anchor="middle">30</text><text class="lab2" x="344.7" y="261" text-anchor="middle">40</text><text class="lab2" x="416.3" y="261" text-anchor="middle">50</text><text x="273.0" y="284" text-anchor="middle">How often each person says yes (%)</text><text x="13" y="129.0" text-anchor="middle" transform="rotate(-90 13 129.0)">Kappa</text><path class="pline s1" d="M101.0,218.0 L115.3,170.2 L129.7,141.9 L144.0,122.8 L158.3,109.5 L172.7,99.6 L187.0,92.0 L201.3,86.0 L215.7,80.9 L230.0,77.0 L244.3,73.8 L258.7,71.0 L273.0,68.7 L287.3,66.9 L301.7,65.3 L316.0,63.9 L330.3,62.8 L344.7,61.8 L359.0,61.1 L373.3,60.7 L387.7,60.2 L402.0,60.0 L416.3,60.0"/><rect class="pkey s1" x="494" y="58.5" width="8" height="3" rx="1.5"/><text x="506" y="64.0">Kappa</text><circle class="pmark" cx="108.2" cy="190.6" r="5"/><text class="val halo" x="117.2" y="194.6" text-anchor="start">rare: 0.23</text><circle class="pmark" cx="416.3" cy="60.0" r="5"/><text class="val halo" x="416.3" y="80.0" text-anchor="middle">even: 0.80</text></svg></div><p class="note">Both people say yes equally often.</p></figure>
+
+
+<p>A low kappa usually means that the instructions are unclear. Fix them before collecting more labels. It also limits your model: it cannot be reliably better than labels that people themselves disagree on.</p>
+<h2 id="say-it-in-one-minute">Say It in One Minute</h2>
+<div class="say" data-seconds="60"><div class="say-bar"><button type="button" class="btn small say-start">Start 60 seconds</button><span class="say-time" role="timer">1:00</span><span>Say it aloud first, then compare.</span></div><details><summary>Show a model answer</summary><p>To score generated text automatically, I compare it with a reference. BLEU counts how many groups of one to four words also appear in the reference, with a penalty for short outputs. It&#39;s fine for comparing versions of one system on one test set, but it misses synonyms and it&#39;s meaningless for single sentences. chrF does the same with characters, so it gives credit for related word forms, which matters in languages like Indonesian or Thai. Learned metrics are closer to human opinion, but I&#39;d check that they cover my language. In the end I&#39;d want some human judgment. And before I trust human labels, I measure agreement with Cohen&#39;s kappa, which corrects for luck. If two people agree 90% of the time on a rare class, most of that can be chance.</p>
+</details></div>
+<h2 id="follow-up-questions">Follow-Up Questions</h2>
+<details><summary>What value of kappa is good?</summary>
+
+<p>There is no fixed line. A common rule of thumb calls 0.6 to 0.8 substantial and above 0.8 very strong. For subjective questions such as politeness, 0.4 to 0.6 can be normal. Report it, and look at the examples people disagreed on.</p>
+</details>
+
+<details><summary>What if there are more than two annotators, or missing labels?</summary>
+
+<p>Fleiss&#39; kappa handles a fixed number of ratings per item. Krippendorff&#39;s alpha also handles missing ratings, and scales such as 1 to 5, where being one step off is better than four.</p>
+</details>
+
+<details><summary>Why not let an LLM judge everything?</summary>
+
+<p>It is cheap and often close to people, but it can prefer longer answers, the first answer, or its own style, and it may be weaker in small languages. Compare it with human labels on a sample first. See <a href="evaluating-llms.html">Evaluating LLMs</a>.</p>
+</details>
+
+<details><summary>What is the difference between BLEU and ROUGE?</summary>
+
+<p>BLEU is based on precision: how much of the output is in the reference. ROUGE is based on recall: how much of the reference is in the output. That is why translation work reports BLEU and summarization reports ROUGE.</p>
+</details>
+
+<h2 id="check-yourself">Check Yourself</h2>
+<details><summary>1. An output repeats the reference word for word but drops the second half. Which part of BLEU notices?</summary>
+
+<p>The brevity penalty. Every n-gram precision is perfect. For 3 words against 6, the penalty is e^(1 − 6/3) = 0.37.</p>
+</details>
+
+<details><summary>2. Two annotators agree on 90 of 100 items, and both say "yes" half of the time. What is kappa?</summary>
+
+<p>Chance agreement is 50%, so kappa = (0.9 − 0.5) / 0.5 = 0.8. With a rare class the same 90% gave only 0.23.</p>
+</details>
+
+<details><summary>3. The output says "the drug is safe". The reference says "the drug is not safe". What do BLEU and chrF do?</summary>
+
+<p>Both stay fairly high, because most words and characters match. Neither understands meaning. For such errors you need a learned metric, a model judge or a person.</p>
+</details>
+
+<h2 id="go-deeper">Go Deeper</h2>
+<ul>
+<li>Before this: <a href="evaluating-llms.html">Evaluating LLMs</a></li>
+<li><a href="https://arxiv.org/abs/1804.08771">A Call for Clarity in Reporting BLEU Scores</a>, the sacreBLEU paper</li>
+<li><a href="https://aclanthology.org/P02-1040/">BLEU</a> and <a href="https://aclanthology.org/W15-3049/">chrF</a>, the original papers</li>
+</ul>
+
+</article>
+<div class="markread"><input class="check" type="checkbox" id="mr" data-key="ml:scoring-text-bleu-chrf-and-agreement">
+<label for="mr">Mark as read</label><span class="row-meta"></span></div>
+<div class="readnext"><a href="evaluating-llms.html"><span class="k">Previous</span><b>Evaluating LLMs</b></a><a class="next" href="tokenization.html"><span class="k">Next</span><b>Tokenization</b></a></div></div><nav class="toc" aria-label="On this page"><p class="tl">On this page</p><a href="#bleu-count-shared-word-groups">BLEU: Count Shared Word Groups</a><a href="#example-bleu-by-hand">Example: BLEU by Hand</a><a href="#chrf-compare-characters-instead">chrF: Compare Characters Instead</a><a href="#what-to-report">What to Report</a><a href="#do-the-humans-agree-cohens-kappa">Do the Humans Agree? Cohen&#x27;s Kappa</a><a href="#say-it-in-one-minute">Say It in One Minute</a><a href="#follow-up-questions">Follow-Up Questions</a><a href="#check-yourself">Check Yourself</a><a href="#go-deeper">Go Deeper</a></nav></div>
+</main>
+</div>
+</div>
+<nav class="mtabs" aria-label="Sections"><a href="../app.html"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10.5V19h11v-8.5"/></svg>Overview</a><a href="../roadmap.html" class="active" aria-current="page"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2ZM9 4v14M15 6v14"/></svg>Roadmap</a><a href="../course.html"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 8.5l8 4.5 8-4.5L12 4ZM4 13l8 4.5 8-4.5"/></svg>Course</a><a href="../dsa.html"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 3.5a.5.5 0 1 0 0 1"/></svg>Coding</a><a href="../cards.html"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v12H8zM4 16V4h12"/></svg>Cards</a></nav>
+<div class="sdlg" role="dialog" aria-modal="true" aria-label="Search"><div class="spanel">
+<input type="search" placeholder="Search lessons, sections and problems" aria-label="Search">
+<ul class="sres"></ul></div></div>
+<script src="../assets/hub-data.js?v=d80a6cc4"></script>
+<script src="../assets/app.js?v=d80a6cc4"></script>
+</body></html>
